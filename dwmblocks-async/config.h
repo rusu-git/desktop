@@ -18,7 +18,8 @@
 
 // Define blocks for the status feed as X(icon, cmd, interval, signal).
 #define BLOCKS(X)             \
-    X("", "sb-mail", 600, 1)  \
-    X("", "sb-music", 0, 2)   \
-    X("", "date", 60, 0) 
+    X("", "sb-mail", 600, 1)             \
+    X("", "sb-music", 0, 2)              \
+    X("Bat: ", "cat /sys/class/power_supply/BATT/capacity | tr -d '\\n'; printf '%%'", 120, 0) \
+    X("", "date +'%a, %B %d, %R'", 60, 0)
 #endif  // CONFIG_H
