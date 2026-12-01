@@ -1,6 +1,7 @@
 #!/bin/sh
-if [ "$(cat /sys/class/net/fi/operstate)" != "up" ]; then
-  sudo awg-quick up fi
+FILE=/sys/class/net/fi/operstate
+if [ -e "$FILE" ]; then
+  sudo awg-quick down fi
 else
-   sudo awg-quick down fi
+  sudo awg-quick up fi
 fi
